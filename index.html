@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farol — Fábrica de Aplicativos</title>
+<meta name="description" content="Farol, a fábrica de aplicativos: conheça as aplicações da casa: Portaria Express, Simefisio, Clube do Livro, O Sobrevivente, Cia do Croche e Revista Mtech. Toque num banner, ouça a apresentação e baixe ou abra na web.">
+<meta name="theme-color" content="#0a1512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1512'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%232dd4bf'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='44' r='6' fill='%23fb7185'/%3E%3Ccircle cx='44' cy='44' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><span class="circuito"></span></div>
+
+<div class="abertura" id="abertura" role="presentation">
+  <div class="abertura-palco" aria-hidden="true">
+    <div class="abertura-facho" id="aberturaFacho"><span></span></div>
+    <svg class="abertura-farol" viewBox="0 0 120 210" aria-hidden="true">
+      <ellipse cx="60" cy="202" rx="46" ry="7" fill="#0f2c24"/>
+      <path d="M38 196 L48 78 L72 78 L82 196 Z" fill="#e8f3ee"/>
+      <path d="M43 158 L77 158 L80 182 L40 182 Z" fill="#14b8a6"/>
+      <path d="M46 116 L74 116 L76 138 L44 138 Z" fill="#14b8a6"/>
+      <rect x="44" y="66" width="32" height="12" rx="3" fill="#123b30"/>
+      <rect x="48" y="40" width="24" height="26" rx="3" fill="#fbbf24"/>
+      <rect x="48" y="40" width="24" height="26" rx="3" fill="none" stroke="#123b30" stroke-width="3"/>
+      <path d="M60 40 L60 66 M48 53 L72 53" stroke="#123b30" stroke-width="2.4"/>
+      <path d="M42 40 L60 20 L78 40 Z" fill="#0d5c46"/>
+      <circle cx="60" cy="53" r="7" fill="#fff7d6"/>
+      <rect x="55" y="168" width="10" height="18" rx="5" fill="#123b30"/>
+    </svg>
+    <figure class="abertura-app" style="--angulo:-90deg;--cor:#f59e0b"><img src="assets/portaria-express.jpg" alt=""><figcaption>Portaria Express</figcaption></figure>
+    <figure class="abertura-app" style="--angulo:-30deg;--cor:#2dd4bf"><img src="assets/simefisio.jpg" alt=""><figcaption>Simefisio</figcaption></figure>
+    <figure class="abertura-app" style="--angulo:30deg;--cor:#a78bfa"><img src="assets/clube-do-livro.jpg" alt=""><figcaption>Clube do Livro</figcaption></figure>
+    <figure class="abertura-app" style="--angulo:90deg;--cor:#4ade80"><img src="assets/o-sobrevivente.jpg" alt=""><figcaption>O Sobrevivente</figcaption></figure>
+    <figure class="abertura-app" style="--angulo:150deg;--cor:#fb7185"><img src="assets/cia-do-croche.jpg" alt=""><figcaption>Cia do Croche</figcaption></figure>
+    <figure class="abertura-app" style="--angulo:210deg;--cor:#38bdf8"><img src="assets/revista-mtech.jpg" alt=""><figcaption>Revista Mtech</figcaption></figure>
+  </div>
+  <p class="abertura-nome">Farol</p>
+  <p class="abertura-sub">Fábrica de Aplicativos</p>
+  <button class="abertura-pular" id="aberturaPular" type="button">Pular abertura</button>
+</div>
+
+<header class="topo">
+  <p class="topo-marca"><span class="topo-pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Farol</p>
+  <h1>Farol</h1>
+  <p class="topo-fabrica">Fábrica de Aplicativos — aplicações feitas para resolver de verdade</p>
+  <p class="topo-sub">Cada uma nasceu de um problema real e está no ar. Toque num banner para ouvir a apresentação, baixar o aplicativo ou abrir na web.</p>
+</header>
+
+<main>
+  <section class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-label="Aplicações da casa">
+    <div class="carrossel-janela" id="carrosselJanela">
+      <div class="carrossel-trilho" id="carrosselTrilho"></div>
+    </div>
+    <button class="seta seta-ant" id="setaAnterior" type="button" aria-label="Aplicação anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="seta seta-prox" id="setaProxima" type="button" aria-label="Próxima aplicação">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="indicadores" id="indicadores" role="tablist" aria-label="Escolher aplicação"></div>
+    <p class="carrossel-dica" id="carrosselDica">O carrossel gira sozinho — toque num banner para conhecer</p>
+  </section>
+
+  <section class="grade" aria-label="Todas as aplicações">
+    <h2>Todas as aplicações</h2>
+    <div class="grade-lista" id="gradeLista"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Farol · Fábrica de Aplicativos · prova antes de promessa: tudo aqui está no ar ou em demonstração funcional.</p>
+  <button class="rodape-admin" id="abrirAdmin" type="button">Administração</button>
+</footer>
+
+<!-- Tela de descrição -->
+<div class="veu" id="veuDescricao" hidden>
+  <div class="descricao" id="descricao" role="dialog" aria-modal="true" aria-labelledby="descricaoNome">
+    <div class="descricao-tempo" aria-hidden="true"><span id="descricaoTempoBarra"></span></div>
+    <button class="descricao-fechar" id="descricaoFechar" type="button" aria-label="Fechar descrição">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="descricao-rolagem" id="descricaoRolagem">
+      <figure class="descricao-foto">
+        <img id="descricaoFoto" alt="">
+        <span class="selo" id="descricaoSelo"></span>
+      </figure>
+      <div class="descricao-corpo">
+        <h2 id="descricaoNome"></h2>
+        <p class="descricao-frase" id="descricaoFrase"></p>
+        <p class="descricao-texto" id="descricaoTexto"></p>
+
+        <div class="narracao" aria-label="Narração de apresentação">
+          <div class="narracao-controles">
+            <button class="narracao-botao narracao-play" id="narracaoPlayPause" type="button" aria-label="Pausar narração">
+              <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+            <button class="narracao-botao" id="narracaoRepetir" type="button" aria-label="Repetir narração do início">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 16v-6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="narracao-rotulo" id="narracaoRotulo">Apresentação em áudio · cerca de 15 segundos</span>
+          </div>
+          <p class="legenda" id="legenda" aria-live="off"></p>
+          <p class="narracao-aviso" id="narracaoAviso" hidden></p>
+        </div>
+
+        <div class="descricao-acoes">
+          <a class="botao botao-apk" id="descricaoApk" href="#" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="descricaoApkTexto">Baixar aplicativo (Android)</span>
+          </a>
+          <a class="botao botao-web" id="descricaoWeb" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5S9.4 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Abrir na web
+          </a>
+        </div>
+        <p class="descricao-nota" id="descricaoNota">Se o download ainda não estiver disponível, abra na web — funciona no celular e no computador, sem instalar nada.</p>
+
+        <div class="pix" id="pixArea" hidden>
+          <h3 id="pixTitulo">Pagar com Pix</h3>
+          <p class="pix-texto" id="pixTexto"></p>
+          <div class="pix-qr" id="pixQrCaixa" hidden>
+            <canvas id="pixQr" width="264" height="264" role="img" aria-label="QR Code Pix para pagamento"></canvas>
+            <p class="pix-valor" id="pixValor"></p>
+            <button class="botao botao-web" id="pixCopiar" type="button">Copiar código Pix (copia e cola)</button>
+            <p class="pix-copiado" id="pixCopiado" role="status"></p>
+          </div>
+          <p class="pix-texto">Depois de pagar, digite a contrassenha recebida para liberar o download:</p>
+          <div class="pix-contra">
+            <label class="pix-contra-campo">Contrassenha
+              <input type="text" id="pixContrassenha" autocomplete="off" autocapitalize="characters" placeholder="Digite a contrassenha">
+            </label>
+            <button class="botao botao-apk" id="pixLiberar" type="button">Liberar download</button>
+          </div>
+          <p class="pix-aviso" id="pixAviso" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Administração -->
+<div class="veu" id="veuAdmin" hidden>
+  <div class="admin" role="dialog" aria-modal="true" aria-labelledby="adminTitulo">
+    <button class="descricao-fechar" id="adminFechar" type="button" aria-label="Fechar administração">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="admin-rolagem">
+      <h2 id="adminTitulo">Administração</h2>
+
+      <div id="adminLogin">
+        <p class="admin-texto">Entre com a conta Google autorizada para gerenciar os banners: frase de efeito, descrição, selo, preço simbólico e quais aplicações aparecem no carrossel.</p>
+        <div id="botaoGoogle"></div>
+        <p class="admin-aviso" id="adminAvisoLogin" hidden></p>
+      </div>
+
+      <div id="adminPainel" hidden>
+        <p class="admin-texto" id="adminQuem"></p>
+        <p class="admin-aviso">As edições ficam salvas <strong>neste navegador</strong> (localStorage) e valem só neste aparelho. Para valer para todo mundo, é preciso um servidor (backend) ou editar o arquivo <code>apps.js</code> e publicar de novo — detalhes no README.</p>
+        <div id="adminLista"></div>
+        <div class="admin-rodape">
+          <button class="botao botao-web" id="adminRestaurar" type="button">Restaurar padrão</button>
+          <button class="botao botao-apk" id="adminSalvar" type="button">Salvar alterações</button>
+        </div>
+        <p class="admin-salvo" id="adminSalvo" role="status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="apps.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

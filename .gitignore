@@ -1,0 +1,9 @@
+# Nunca publicar chaves de assinatura
+*.keystore
+*.jks
+# Builds locais dos APKs
+apps-src/*/build/
+# Segredos
+.env
+.env.*
+!.env.example

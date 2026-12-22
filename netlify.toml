@@ -1,0 +1,15 @@
+# Farol — Fábrica de Aplicativos (site estático, sem build)
+[build]
+  publish = "."
+
+# APKs: download direto, sem cache agressivo (troca de versão reflete rápido)
+[[headers]]
+  for = "/apks/*"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
