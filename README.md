@@ -12,9 +12,12 @@ esta pasta (o `netlify.toml` já aponta a publicação para a raiz). Os APKs fic
 `nosso-amigo-secreto.apk`, `gestao-personalizavel.apk`). O **Gestão
 Personalizável** (white-label, R$ 1.200,00) já está no ar
 (https://gestao-personalizavel.netlify.app) com APK em `apks/`: o banner mostra
-selo Pago, link web para conhecer e download do APK liberado após pagamento via
-Pix + contrassenha (enquanto a chave Pix não é cadastrada na administração, a
-tela mostra "Pagamento em configuração"). Preços decididos por Marco em
+selo Pago, link web para conhecer a vitrine e, após confirmar a compra
+(Pix + contrassenha), download do APK e painel de personalização para configurar
+a empresa compradora (enquanto a chave Pix não é cadastrada na administração, a
+tela mostra "Pagamento em configuração"). É a versão espelho do sistema de
+clínica da casa — mesmo visual, sem marca nem dados de nenhuma empresa; o
+sistema original fica preservado e fora do hub. Preços decididos por Marco em
 22/12/2026: grátis — Cia do Croche (nunca cobrado), O Sobrevivente, Revista Mtech,
 Clube do Livro (monetiza por assinaturas dentro do app) e Nosso Amigo Secreto;
 Portaria Express segue grátis/editável até decisão dele.

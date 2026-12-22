@@ -117,7 +117,7 @@ window.HUB_APPS_PADRAO = [
     nome: "Gestão Personalizável",
     frase: "Sua empresa configurada em minutos: agenda, clientes, equipe e financeiro num só lugar",
     descricao:
-      "Sistema de gestão com agendamento feito para ser personalizado pela empresa compradora: no primeiro uso você configura nome e logotipo da sua empresa, CNPJ, inscrições estadual e municipal, alíquotas e o certificado A1 como cadastro de controle, além de produtos e serviços, funcionários e funções e clientes. A agenda tem trava de conflito por funcionário e o financeiro básico estima os impostos pelas suas alíquotas. Compra única de R$ 1.200,00, sem mensalidade de plataforma genérica: abra na web para conhecer e baixe o aplicativo após o pagamento via Pix e a contrassenha.",
+      "Sistema de gestão com agendamento feito para ser personalizado pela empresa compradora: no primeiro uso você configura nome e logotipo da sua empresa, CNPJ, inscrições estadual e municipal, alíquotas e o certificado A1 como cadastro de controle, além de produtos e serviços, funcionários e funções e clientes. A agenda tem trava de conflito por funcionário e o financeiro básico estima os impostos pelas suas alíquotas. Compra única de R$ 1.200,00, sem mensalidade de plataforma genérica: abra na web para conhecer a vitrine. Após confirmar a compra, você recebe o aplicativo e o painel de personalização para configurar sua empresa.",
     thumb: "assets/gestao-personalizavel.jpg",
     thumbAlt: "Cartão do Gestão Personalizável, sistema de gestão e agendamento configurável pela empresa compradora",
     web: "https://gestao-personalizavel.netlify.app",
@@ -128,6 +128,6 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#2dd4bf",
     roteiro:
-      "Este é o Gestão Personalizável: sua empresa configurada em minutos, com agenda, clientes, equipe e financeiro num só lugar. Você cadastra serviços, funcionários e dados fiscais, sem mensalidade de plataforma genérica. Abra na web, conheça e garanta o seu."
+      "Este é o Gestão Personalizável: sua empresa configurada em minutos, com agenda, clientes, equipe e financeiro. Você cadastra serviços, funcionários e dados fiscais, sem mensalidade de plataforma. Abra na web, conheça e receba o painel de personalização da sua empresa."
   }
 ];
