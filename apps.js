@@ -115,19 +115,19 @@ window.HUB_APPS_PADRAO = [
   {
     id: "gestao-personalizavel",
     nome: "Gestão Personalizável",
-    frase: "Gestão e agendamento com a cara da sua empresa: você configura, o sistema trabalha",
+    frase: "Sua empresa configurada em minutos: agenda, clientes, equipe e financeiro num só lugar",
     descricao:
-      "Sistema de gestão com agendamento feito para ser personalizado pela empresa compradora: nome e identidade da sua empresa, dados fiscais, produtos e serviços, funcionários e funções, clientes e agenda com confirmação. Você compra uma vez e configura do seu jeito, sem mensalidade de plataforma genérica e sem depender de programador para cada ajuste. Produto em construção: entre para a lista de espera e seja avisado no lançamento.",
+      "Sistema de gestão com agendamento feito para ser personalizado pela empresa compradora: no primeiro uso você configura nome e logotipo da sua empresa, CNPJ, inscrições estadual e municipal, alíquotas e o certificado A1 como cadastro de controle, além de produtos e serviços, funcionários e funções e clientes. A agenda tem trava de conflito por funcionário e o financeiro básico estima os impostos pelas suas alíquotas. Compra única de R$ 1.200,00, sem mensalidade de plataforma genérica: abra na web para conhecer e baixe o aplicativo após o pagamento via Pix e a contrassenha.",
     thumb: "assets/gestao-personalizavel.jpg",
-    thumbAlt: "Cartão do Gestão Personalizável, sistema de gestão e agendamento configurável pela empresa, em breve",
-    web: "",
-    apk: "",
+    thumbAlt: "Cartão do Gestão Personalizável, sistema de gestão e agendamento configurável pela empresa compradora",
+    web: "https://gestao-personalizavel.netlify.app",
+    apk: "apks/gestao-personalizavel.apk",
     selo: "Pago",
     preco: 1200,
     contrassenha: "",
     ativo: true,
     cor: "#2dd4bf",
     roteiro:
-      "Este é o Gestão Personalizável: gestão e agendamento com a cara da sua empresa. Você configura nome, serviços, equipe, clientes e agenda, sem mensalidade de plataforma genérica. Está em construção: entre para a lista de espera e acompanhe o lançamento."
+      "Este é o Gestão Personalizável: sua empresa configurada em minutos, com agenda, clientes, equipe e financeiro num só lugar. Você cadastra serviços, funcionários e dados fiscais, sem mensalidade de plataforma genérica. Abra na web, conheça e garanta o seu."
   }
 ];
