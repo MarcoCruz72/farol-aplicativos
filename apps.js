@@ -129,5 +129,23 @@ window.HUB_APPS_PADRAO = [
     cor: "#2dd4bf",
     roteiro:
       "Este é o Gestão Personalizável: sua empresa configurada em minutos, com agenda, clientes, equipe e financeiro. Você cadastra serviços, funcionários e dados fiscais, sem mensalidade de plataforma. Abra na web, conheça e receba o painel de personalização da sua empresa."
+  },
+  {
+    id: "barbearia-personalizavel",
+    nome: "Barbearia Personalizável",
+    frase: "O cliente agenda pelo link do WhatsApp; a agenda se organiza pelo tempo de cada serviço",
+    descricao:
+      "Sistema de agendamento online feito para a barbearia personalizar: a landing page vai no perfil do WhatsApp, o cliente entra com link mágico ou Gmail e agenda sozinho, escolhendo serviço ou pacote, profissional, dia e horário. Cada serviço tem tempo estimado cadastrado e a agenda encaixa tudo sem conflito — o barbeiro só anota os dias e horários em que está disponível. Confirmação e lembrete de 1 hora antes pelo WhatsApp, além de Feliz Natal, próspero Ano Novo com o visual sempre em dia e feliz aniversário personalizável, com desconto opcional na semana do aniversário. Em breve na web; baixe o aplicativo para conhecer a demonstração.",
+    thumb: "assets/barbearia-personalizavel.jpg",
+    thumbAlt: "Tela real da Barbearia Personalizável, com pacotes e serviços com preço e tempo estimado e botão de agendar",
+    web: "",
+    apk: "apks/barbearia-personalizavel.apk",
+    selo: "Em breve",
+    preco: 0,
+    contrassenha: "",
+    ativo: true,
+    cor: "#d9a84e",
+    roteiro:
+      "Esta é a Barbearia Personalizável. O cliente agenda pelo link do WhatsApp, escolhendo serviço, profissional e horário, e a agenda se organiza pelo tempo de cada atendimento. Confirmação e lembrete automáticos. Baixe o aplicativo e conheça a demonstração."
   }
 ];

@@ -1,8 +1,8 @@
 # Farol — Fábrica de Aplicativos
 
 Página-vitrine das aplicações da casa: **Portaria Express, Clube do Livro,
-O Sobrevivente, Cia do Croche, Revista Mtech, Nosso Amigo Secreto e
-Gestão Personalizável**. Nome do hub: **Farol** (escolhido pelo
+O Sobrevivente, Cia do Croche, Revista Mtech, Nosso Amigo Secreto,
+Gestão Personalizável e Barbearia Personalizável**. Nome do hub: **Farol** (escolhido pelo
 Marco em 22/12/2026); "Fábrica de Aplicativos" é o subtítulo/descrição.
 
 Site **estático, sem build**: HTML + CSS + JavaScript puro. Para publicar, basta servir
@@ -26,7 +26,7 @@ Portaria Express segue grátis/editável até decisão dele.
 
 Tema **noturno** (fundo escuro, combinando com o farol). Ao abrir, uma **tela de
 abertura de ~3 segundos**: um farol desenhado em SVG (sem imagem externa) com o facho de
-luz girando e iluminando, um a um, os sete aplicativos ao redor — como se estivesse
+luz girando e iluminando, um a um, os oito aplicativos ao redor — como se estivesse
 escolhendo cada um. Tem botão **"Pular abertura"**, respeita `prefers-reduced-motion`
 (nesse caso nem aparece) e some sozinha mesmo se algo falhar na animação; em seguida o
 carrossel assume. Depois da abertura, um brilho leve na cor do aplicativo ativo acompanha
@@ -143,7 +143,7 @@ serverless + banco) numa próxima etapa. Até lá, para mudar o padrão público
 | `index.html` | Estrutura da página (carrossel, descrição, administração) |
 | `styles.css` | Visual (mobile-first, cor de destaque por aplicação) |
 | `app.js` | Comportamento: carrossel, narração/legenda, timer de 7s, Pix, administração |
-| `apps.js` | Dados padrão das 6 aplicações (frase, descrição, selo, preço, roteiro…) |
+| `apps.js` | Dados padrão das 8 aplicações (frase, descrição, selo, preço, roteiro…) |
 | `config.js` | Login Google + Pix padrão (com passo a passo de ativação) |
 | `qrcode.js` | Gerador de QR Code local (byte, nível M, versões 1–10) |
 | `assets/` | Telas reais otimizadas para web (máx. 900px de largura, JPEG) |
