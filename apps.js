@@ -23,34 +23,16 @@ window.HUB_APPS_PADRAO = [
       "Este é o Portaria Express. O porteiro registra a encomenda com foto da etiqueta, confere o morador e o aviso chega no WhatsApp. Retirada registrada, histórico completo. Baixe o aplicativo ou abra a demonstração na web e teste."
   },
   {
-    id: "simefisio",
-    nome: "Simefisio",
-    frase: "Agenda, prontuário e financeiro da clínica num só lugar",
-    descricao:
-      "Sistema de gestão para clínica de fisioterapia, já em uso real: agenda por profissional com confirmação de presença pelo WhatsApp, prontuário e avaliação completa com mapa da dor, financeiro com pacotes de sessões e recibos em PDF, e portal do paciente com login simples, sem senha. Infraestrutura própria da clínica, sem mensalidade de plataforma genérica.",
-    thumb: "assets/simefisio.jpg",
-    thumbAlt: "Página pública real do Simefisio, com agendamento de avaliação e área do paciente e da equipe",
-    web: "https://app.simefisio.com.br",
-    apk: "apks/simefisio.apk",
-    selo: "Em breve",
-    preco: 0,
-    contrassenha: "",
-    ativo: true,
-    cor: "#2dd4bf",
-    roteiro:
-      "Este é o Simefisio, o sistema da clínica de fisioterapia. Agenda por profissional, prontuário completo, financeiro com pacotes e recibos, e portal do paciente com confirmação pelo WhatsApp. Tudo num só lugar. Conheça a versão web e acompanhe o lançamento."
-  },
-  {
     id: "clube-do-livro",
     nome: "Clube do Livro",
     frase: "Doe, capture, leia: livros circulando pela cidade com pontos e prêmios",
     descricao:
-      "Aplicativo de doação e captura de livros com mapa gamificado, estilo caça ao tesouro: livros doados aparecem no mapa da cidade, o leitor captura, lê e pode doar de volta, acumulando pontos que viram prêmios em parceiros locais. Tem níveis, passaporte do livro com o histórico de por onde ele já passou e login simples, sem senha.",
+      "Aplicativo de doação e captura de livros com mapa gamificado, estilo caça ao tesouro: livros doados aparecem no mapa da cidade, o leitor captura, lê e pode doar de volta, acumulando pontos que viram prêmios em parceiros locais. Tem níveis, passaporte do livro com o histórico de por onde ele já passou e login simples, sem senha. O aplicativo é gratuito; quem quiser ir além assina um dos planos dentro do próprio app.",
     thumb: "assets/clube-do-livro.jpg",
     thumbAlt: "Tela real do Clube do Livro com o mapa de livros por perto e o nível do leitor",
     web: "https://clube-do-livro-app.netlify.app",
     apk: "apks/clube-do-livro.apk",
-    selo: "Em breve",
+    selo: "Grátis",
     preco: 0,
     contrassenha: "",
     ativo: true,
@@ -68,7 +50,7 @@ window.HUB_APPS_PADRAO = [
     thumbAlt: "Página inicial real de O Sobrevivente, com as competições disponíveis e o cartão Sua vez",
     web: "https://osobrevivente.lovable.app",
     apk: "apks/o-sobrevivente.apk",
-    selo: "Em breve",
+    selo: "Grátis",
     preco: 0,
     contrassenha: "",
     ativo: true,
@@ -111,5 +93,41 @@ window.HUB_APPS_PADRAO = [
     cor: "#38bdf8",
     roteiro:
       "Esta é a Revista Mtech, do MarcoTech. Tecnologia, games, animes, saúde e histórias, com comentário direto na frente e profundidade para quem quer ir além. Sem enrolação e com fontes para conferir. Abra na web, leia a matéria e acompanhe."
+  },
+  {
+    id: "nosso-amigo-secreto",
+    nome: "Nosso Amigo Secreto",
+    frase: "O amigo secreto da família, sem papelzinho: sorteio justo e revelação pelo WhatsApp",
+    descricao:
+      "Organize o amigo secreto sem papelzinho e sem ninguém espiando: o organizador cria o grupo com regras, valor do presente e data, convida todo mundo pelo WhatsApp e cada participante se cadastra escolhendo três opções de presente. O sorteio respeita as regras da casa — ninguém tira alguém da mesma casa nem de restrições — e a revelação é secreta, com link e PIN individual: nem o organizador vê quem tirou quem.",
+    thumb: "assets/nosso-amigo-secreto.jpg",
+    thumbAlt: "Tela real do Nosso Amigo Secreto, com o sorteio, a lista de desejos e o convite pelo WhatsApp",
+    web: "https://nossoamigosecreto.lovable.app",
+    apk: "apks/nosso-amigo-secreto.apk",
+    selo: "Grátis",
+    preco: 0,
+    contrassenha: "",
+    ativo: true,
+    cor: "#f472b6",
+    roteiro:
+      "Este é o Nosso Amigo Secreto, sem papelzinho. Crie o grupo, convide pelo WhatsApp, cada um escolhe três presentes e o sorteio respeita as regras da casa. Revelação secreta: nem o organizador vê. Abra e monte o seu."
+  },
+  {
+    id: "gestao-personalizavel",
+    nome: "Gestão Personalizável",
+    frase: "Gestão e agendamento com a cara da sua empresa: você configura, o sistema trabalha",
+    descricao:
+      "Sistema de gestão com agendamento feito para ser personalizado pela empresa compradora: nome e identidade da sua empresa, dados fiscais, produtos e serviços, funcionários e funções, clientes e agenda com confirmação. Você compra uma vez e configura do seu jeito, sem mensalidade de plataforma genérica e sem depender de programador para cada ajuste. Produto em construção: entre para a lista de espera e seja avisado no lançamento.",
+    thumb: "assets/gestao-personalizavel.jpg",
+    thumbAlt: "Cartão do Gestão Personalizável, sistema de gestão e agendamento configurável pela empresa, em breve",
+    web: "",
+    apk: "",
+    selo: "Pago",
+    preco: 1200,
+    contrassenha: "",
+    ativo: true,
+    cor: "#2dd4bf",
+    roteiro:
+      "Este é o Gestão Personalizável: gestão e agendamento com a cara da sua empresa. Você configura nome, serviços, equipe, clientes e agenda, sem mensalidade de plataforma genérica. Está em construção: entre para a lista de espera e acompanhe o lançamento."
   }
 ];

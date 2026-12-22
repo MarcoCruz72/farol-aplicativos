@@ -1,20 +1,26 @@
 # Farol — Fábrica de Aplicativos
 
-Página-vitrine das aplicações da casa: **Portaria Express, Simefisio, Clube do Livro,
-O Sobrevivente, Cia do Croche e Revista Mtech**. Nome do hub: **Farol** (escolhido pelo
+Página-vitrine das aplicações da casa: **Portaria Express, Clube do Livro,
+O Sobrevivente, Cia do Croche, Revista Mtech, Nosso Amigo Secreto e
+Gestão Personalizável**. Nome do hub: **Farol** (escolhido pelo
 Marco em 22/12/2026); "Fábrica de Aplicativos" é o subtítulo/descrição.
 
 Site **estático, sem build**: HTML + CSS + JavaScript puro. Para publicar, basta servir
 esta pasta (o `netlify.toml` já aponta a publicação para a raiz). Os APKs ficam em
-`apks/` com nomes fixos (`portaria-express.apk`, `simefisio.apk`, `clube-do-livro.apk`,
-`o-sobrevivente.apk`, `cia-do-croche.apk`, `revista-mtech.apk`) — outra frente cuida de
-gerá-los; enquanto um APK não existir, a tela oferece "Abrir na web".
+`apks/` com nomes fixos (`portaria-express.apk`, `clube-do-livro.apk`,
+`o-sobrevivente.apk`, `cia-do-croche.apk`, `revista-mtech.apk`,
+`nosso-amigo-secreto.apk`). O **Gestão Personalizável** (white-label, R$ 1.200,00)
+ainda não tem APK/link: o banner mostra selo Pago e botão "Aplicativo em breve ·
+lista de espera", sem cobrança até existir download. Preços decididos por Marco em
+22/12/2026: grátis — Cia do Croche (nunca cobrado), O Sobrevivente, Revista Mtech,
+Clube do Livro (monetiza por assinaturas dentro do app) e Nosso Amigo Secreto;
+Portaria Express segue grátis/editável até decisão dele.
 
 ## Como funciona para o visitante
 
 Tema **noturno** (fundo escuro, combinando com o farol). Ao abrir, uma **tela de
 abertura de ~3 segundos**: um farol desenhado em SVG (sem imagem externa) com o facho de
-luz girando e iluminando, um a um, os seis aplicativos ao redor — como se estivesse
+luz girando e iluminando, um a um, os sete aplicativos ao redor — como se estivesse
 escolhendo cada um. Tem botão **"Pular abertura"**, respeita `prefers-reduced-motion`
 (nesse caso nem aparece) e some sozinha mesmo se algo falhar na animação; em seguida o
 carrossel assume. Depois da abertura, um brilho leve na cor do aplicativo ativo acompanha

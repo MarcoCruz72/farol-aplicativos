@@ -577,11 +577,19 @@
     el("descricaoFrase").textContent = app.frase;
     el("descricaoTexto").textContent = app.descricao;
     var apk = el("descricaoApk");
-    apk.href = app.apk;
-    apk.setAttribute("download", app.apk.split("/").pop());
-    el("descricaoApkTexto").textContent =
-      "Baixar aplicativo (Android)" + (ehPago(app) ? " · " + formatarPreco(app.preco) : "");
-    el("descricaoWeb").href = app.web;
+    if (app.apk) {
+      apk.href = app.apk;
+      apk.setAttribute("download", app.apk.split("/").pop());
+    } else {
+      apk.removeAttribute("href");
+      apk.removeAttribute("download");
+    }
+    el("descricaoApkTexto").textContent = app.apk
+      ? "Baixar aplicativo (Android)" + (ehPago(app) ? " · " + formatarPreco(app.preco) : "")
+      : "Aplicativo em breve · lista de espera";
+    var web = el("descricaoWeb");
+    web.href = app.web || "#";
+    web.hidden = !app.web;
     el("descricaoRolagem").scrollTop = 0;
     prepararAreaPix(app);
 
@@ -686,10 +694,14 @@
 
   function atualizarBloqueioApk(app) {
     var apk = el("descricaoApk");
-    var bloqueado = ehPago(app) && !appDesbloqueado(app.id);
+    var bloqueado = !app.apk || (ehPago(app) && !appDesbloqueado(app.id));
     apk.classList.toggle("bloqueado", bloqueado);
     apk.setAttribute("aria-disabled", bloqueado ? "true" : "false");
-    if (bloqueado) {
+    if (!app.apk) {
+      el("descricaoApkTexto").textContent =
+        "Aplicativo em breve · lista de espera" +
+        (ehPago(app) ? " · " + formatarPreco(app.preco) : "");
+    } else if (bloqueado) {
       el("descricaoApkTexto").textContent =
         "Download após pagamento · " + formatarPreco(app.preco);
     } else {
@@ -700,7 +712,10 @@
   }
 
   el("descricaoApk").addEventListener("click", function (evento) {
-    if (appAberto && ehPago(appAberto) && !appDesbloqueado(appAberto.id)) {
+    if (appAberto && !appAberto.apk) {
+      evento.preventDefault();
+      registrarInteracao();
+    } else if (appAberto && ehPago(appAberto) && !appDesbloqueado(appAberto.id)) {
       evento.preventDefault();
       registrarInteracao();
       var aviso = el("pixAviso");
@@ -719,6 +734,11 @@
     aviso.textContent = "";
     aviso.className = "pix-aviso";
 
+    if (!app.apk) {               /* em breve: sem download, sem cobrança ainda */
+      area.hidden = true;
+      atualizarBloqueioApk(app);
+      return;
+    }
     if (!ehPago(app)) {           /* grátis: download direto, sem QR */
       area.hidden = true;
       atualizarBloqueioApk(app);

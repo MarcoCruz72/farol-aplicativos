@@ -1,6 +1,11 @@
 # Publicar o Farol — passo que falta (navegador)
 
-Estado em 22/12/2026: site pronto e testado localmente nesta pasta; 6 APKs em `apks/`.
+Estado em 22/12/2026: site pronto e testado localmente nesta pasta; 6 APKs em `apks/`
+(Portaria Express, Clube do Livro, O Sobrevivente, Cia do Croche, Revista Mtech e
+Nosso Amigo Secreto) e 7 banners — o sétimo, Gestão Personalizável (R$ 1.200,00),
+entra sem APK/link ("em breve"/lista de espera) até o produto ficar pronto.
+Repositório público `farol-aplicativos` criado e arquivos de texto publicados;
+faltam os binários (`assets/*.jpg`, `apks/*.apk`) pela interface web do GitHub.
 A criação de repositório pela integração do GitHub retornou **403 Resource not accessible by integration**
 e não há autenticação local de `gh`/Netlify. Por isso a publicação precisa do navegador logado do Marco:
 
