@@ -135,10 +135,10 @@ window.HUB_APPS_PADRAO = [
     nome: "Barbearia Personalizável",
     frase: "O cliente agenda pelo link do WhatsApp; a agenda se organiza pelo tempo de cada serviço",
     descricao:
-      "Sistema de agendamento online feito para a barbearia personalizar: a landing page vai no perfil do WhatsApp, o cliente entra com link mágico ou Gmail e agenda sozinho, escolhendo serviço ou pacote, profissional, dia e horário. Cada serviço tem tempo estimado cadastrado e a agenda encaixa tudo sem conflito — o barbeiro só anota os dias e horários em que está disponível. Confirmação e lembrete de 1 hora antes pelo WhatsApp, além de Feliz Natal, próspero Ano Novo com o visual sempre em dia e feliz aniversário personalizável, com desconto opcional na semana do aniversário. Em breve na web; baixe o aplicativo para conhecer a demonstração.",
+      "Sistema de agendamento online feito para a barbearia personalizar: a landing page vai no perfil do WhatsApp, o cliente entra com link mágico ou Gmail e agenda sozinho, escolhendo serviço ou pacote, profissional, dia e horário. Cada serviço tem tempo estimado cadastrado e a agenda encaixa tudo sem conflito — o barbeiro só anota os dias e horários em que está disponível. Confirmação e lembrete de 1 hora antes pelo WhatsApp, além de Feliz Natal, próspero Ano Novo com o visual sempre em dia e feliz aniversário personalizável, com desconto opcional na semana do aniversário. Abra na web ou baixe o aplicativo para conhecer a demonstração.",
     thumb: "assets/barbearia-personalizavel.jpg",
     thumbAlt: "Tela real da Barbearia Personalizável, com pacotes e serviços com preço e tempo estimado e botão de agendar",
-    web: "",
+    web: "https://barbearia-personalizavel.netlify.app",
     apk: "apks/barbearia-personalizavel.apk",
     selo: "Em breve",
     preco: 0,
