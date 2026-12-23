@@ -1139,18 +1139,38 @@
 
   /* ---------- trilha ambiente: mar + mecanismo do farol ---------- */
   var marAudio = null, marLigado = false, audioCtx = null;
+  function cliqueMecanico(quando, frequencia, volume, duracao) {
+    var amostras = Math.floor(audioCtx.sampleRate * duracao);
+    var buffer = audioCtx.createBuffer(1, amostras, audioCtx.sampleRate);
+    var dados = buffer.getChannelData(0);
+    for (var i = 0; i < amostras; i++) dados[i] = (Math.random() * 2 - 1) * (1 - i / amostras);
+    var fonte = audioCtx.createBufferSource(); fonte.buffer = buffer;
+    var filtro = audioCtx.createBiquadFilter();
+    filtro.type = "bandpass"; filtro.frequency.value = frequencia; filtro.Q.value = 7;
+    var ganho = audioCtx.createGain();
+    ganho.gain.setValueAtTime(volume, quando);
+    ganho.gain.exponentialRampToValueAtTime(0.001, quando + duracao);
+    fonte.connect(filtro).connect(ganho).connect(audioCtx.destination);
+    fonte.start(quando);
+  }
   function mecanismoFarol() {
     if (!marLigado || !audioCtx) return;
-    var t = audioCtx.currentTime;
+    var t = audioCtx.currentTime + 0.02;
+    /* Catraca de câmera antiga enquanto o feixe gira de uma solução a outra. */
+    for (var i = 0; i < 9; i++) {
+      cliqueMecanico(t + i * 0.105, 1500 + (i % 3) * 260, 0.16 - i * 0.008, 0.045);
+    }
+    /* Batida seca ao focalizar. */
+    var foco = t + 1.02;
+    cliqueMecanico(foco, 620, 0.34, 0.09);
     var osc = audioCtx.createOscillator(), ganho = audioCtx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(72, t);
-    osc.frequency.linearRampToValueAtTime(54, t + 1.05);
-    ganho.gain.setValueAtTime(0, t);
-    ganho.gain.linearRampToValueAtTime(0.035, t + 0.18);
-    ganho.gain.linearRampToValueAtTime(0, t + 1.1);
+    osc.frequency.setValueAtTime(190, foco);
+    osc.frequency.exponentialRampToValueAtTime(82, foco + 0.13);
+    ganho.gain.setValueAtTime(0.22, foco);
+    ganho.gain.exponentialRampToValueAtTime(0.001, foco + 0.16);
     osc.connect(ganho).connect(audioCtx.destination);
-    osc.start(t); osc.stop(t + 1.15);
+    osc.start(foco); osc.stop(foco + 0.18);
   }
   function pausarMar() { if (marAudio && !marAudio.paused) marAudio.pause(); }
   function retomarMar() {

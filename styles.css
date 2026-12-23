@@ -465,3 +465,33 @@ input:disabled { opacity: .55; }
   backdrop-filter: blur(4px); cursor: pointer; }
 .cena-som:hover, .cena-som[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
 #veuDescricao .descricao { width: 600px !important; max-width: 94vw !important; }
+
+/* Águas em movimento infinito: ondas e espuma nas pedras (proteção de tela).
+   Param quando uma solução é selecionada, p/ focar na narração com legenda. */
+.cena-ondas { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1;
+  pointer-events: none; overflow: hidden; mix-blend-mode: screen;
+  background:
+    repeating-radial-gradient(ellipse 340px 46px at 18% 108%, rgba(190,242,255,.20) 0 3px, transparent 4px 58px),
+    repeating-radial-gradient(ellipse 460px 58px at 72% 116%, rgba(153,246,228,.14) 0 3px, transparent 4px 76px);
+  background-size: 680px 100%, 920px 100%;
+  animation: ondas-fluindo 7s linear infinite; }
+@keyframes ondas-fluindo {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 680px 0, -920px 0; }
+}
+.espuma { position: absolute; border-radius: 50%; filter: blur(6px);
+  background: radial-gradient(ellipse, rgba(240,253,255,.55), rgba(240,253,255,0) 68%);
+  animation: espuma-pedra 4.6s ease-in-out infinite; }
+.espuma-1 { left: 2%; bottom: 4%; width: 30%; height: 64px; }
+.espuma-2 { left: 16%; bottom: 0; width: 24%; height: 48px; animation-delay: -1.6s; }
+.espuma-3 { left: 0; bottom: 13%; width: 20%; height: 42px; animation-delay: -3s; }
+@keyframes espuma-pedra {
+  0%, 100% { opacity: .18; transform: translateX(-14px) scaleX(.92); }
+  45% { opacity: .75; transform: translateX(16px) scaleX(1.08); }
+  70% { opacity: .38; transform: translateX(4px) scaleX(1); }
+}
+body:has(#veuDescricao:not([hidden])) .cena-ondas,
+body:has(#veuDescricao:not([hidden])) .espuma { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cena-ondas, .espuma { animation: none; }
+}
