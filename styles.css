@@ -90,11 +90,16 @@ img { display: block; max-width: 100%; }
 .carrossel-dica { text-align: center; color: var(--texto-2); font-size: .92rem; margin: 10px 0 0; }
 
 @media (min-width: 820px) {
-  .banner { grid-template-rows: none; grid-template-columns: 1.15fr 1fr; min-height: 440px; }
-  .banner-foto { aspect-ratio: auto; height: 100%; }
+  .topo { padding-top: 24px; }
+  .topo h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .carrossel { max-width: 980px; margin-top: 20px; }
+  .banner { grid-template-rows: none; grid-template-columns: 1.15fr 1fr;
+    height: clamp(320px, 52vh, 430px); min-height: 0; }
+  .banner-foto { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .banner-foto img { position: absolute; inset: 0; }
   .banner-foto::after { inset: 0 auto 0 auto; right: 0; width: 34%; height: auto;
     background: linear-gradient(90deg, transparent, rgba(18, 38, 31, .92)); }
-  .banner-corpo { justify-content: center; padding: 40px 44px 40px 8px; }
+  .banner-corpo { justify-content: center; padding: 32px 40px 32px 8px; }
   .seta { top: 50%; }
 }
 
