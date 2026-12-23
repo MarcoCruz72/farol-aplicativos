@@ -453,3 +453,14 @@ input:disabled { opacity: .55; }
 #veuDescricao .descricao { margin: 0; height: 100dvh; max-height: 100dvh; border-radius: 26px 0 0 26px; }
 #veuDescricao .descricao-foto { aspect-ratio: auto; height: 250px; }
 .cena-app { opacity: .45; }
+
+/* Cereja do bolo: painel 33% maior, gráficos mais leves, botão do mar. */
+#veuDescricao .descricao { width: min(600px, 94vw); max-width: 600px; }
+#veuDescricao { backdrop-filter: none; }
+.cena-feixe { filter: blur(1px); will-change: transform, width; }
+.cena-app { will-change: scale, opacity; }
+.cena-som { position: absolute; right: 22px; bottom: 52px; z-index: 7;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 10px 18px;
+  background: rgba(6,18,14,.55); color: #e7f3ee; font-weight: 700; font-size: .9rem;
+  backdrop-filter: blur(4px); cursor: pointer; }
+.cena-som:hover, .cena-som[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }

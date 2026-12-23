@@ -618,6 +618,7 @@
   }
 
   function abrirDescricao(appId, origem) {
+    pausarMar(); /* silêncio p/ ler e ouvir a narração */
     var app = apps.find(function (a) { return a.id === appId; });
     if (!app) return;
     appAberto = app;
@@ -674,6 +675,7 @@
     document.body.style.overflow = "";
     retomar("descricao");   /* carrossel continua de onde parou */
     if (procurarCena) setTimeout(procurarCena, 350);
+    retomarMar();
     if (elementoAnterior && elementoAnterior.focus) elementoAnterior.focus();
   }
 
@@ -1134,6 +1136,42 @@
 
   /* ---------- cena: feixe procurando aplicações espalhadas ---------- */
 
+
+  /* ---------- trilha ambiente: mar + mecanismo do farol ---------- */
+  var marAudio = null, marLigado = false, audioCtx = null;
+  function mecanismoFarol() {
+    if (!marLigado || !audioCtx) return;
+    var t = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator(), ganho = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(72, t);
+    osc.frequency.linearRampToValueAtTime(54, t + 1.05);
+    ganho.gain.setValueAtTime(0, t);
+    ganho.gain.linearRampToValueAtTime(0.035, t + 0.18);
+    ganho.gain.linearRampToValueAtTime(0, t + 1.1);
+    osc.connect(ganho).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 1.15);
+  }
+  function pausarMar() { if (marAudio && !marAudio.paused) marAudio.pause(); }
+  function retomarMar() {
+    if (marLigado && marAudio && el("veuDescricao").hidden) marAudio.play().catch(function () {});
+  }
+  function iniciarSom() {
+    var botao = el("cenaSom");
+    if (!botao) return;
+    botao.addEventListener("click", function () {
+      if (!marAudio) {
+        marAudio = new Audio("audio/mar-ambiente.mp3");
+        marAudio.loop = true; marAudio.volume = 0.5; marAudio.preload = "auto";
+      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      marLigado = !marLigado;
+      botao.setAttribute("aria-pressed", String(marLigado));
+      botao.textContent = marLigado ? "Silenciar o mar" : "Ouvir o mar";
+      if (marLigado) { audioCtx.resume(); retomarMar(); } else pausarMar();
+    });
+  }
+
   var procurarCena = null;
   function iniciarCena() {
     var cena = el("cena");
@@ -1183,6 +1221,7 @@
       var alvo = botoes[indice];
       botoes.forEach(function (b, i) { b.classList.toggle("encontrado", i === indice); });
       mirar(alvo);
+      mecanismoFarol();
       /* Re-mira depois que a solução termina de se aproximar (crescer). */
       setTimeout(function () {
         if (alvo.classList.contains("encontrado") && !appAberto) mirar(alvo);
@@ -1214,4 +1253,5 @@
   montarCarrossel(null);
   montarGrade();
   iniciarCena();
+  iniciarSom();
 })();
