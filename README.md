@@ -17,10 +17,11 @@ selo Pago, link web para conhecer a vitrine e, após confirmar a compra
 a empresa compradora (enquanto a chave Pix não é cadastrada na administração, a
 tela mostra "Pagamento em configuração"). É a versão espelho do sistema de
 clínica da casa — mesmo visual, sem marca nem dados de nenhuma empresa; o
-sistema original fica preservado e fora do hub. Preços decididos por Marco em
-22/12/2026: grátis — Cia do Croche (nunca cobrado), O Sobrevivente, Revista Mtech,
-Clube do Livro (monetiza por assinaturas dentro do app) e Nosso Amigo Secreto;
-Portaria Express segue grátis/editável até decisão dele.
+sistema original fica preservado e fora do hub. Preços decididos por Marco:
+grátis — Cia do Croche (nunca cobrado), O Sobrevivente, Revista Mtech,
+Clube do Livro (monetiza por assinaturas dentro do app) e Nosso Amigo Secreto
+(22/12/2026); pagos — Gestão Personalizável R$ 1.200,00 (22/12/2026),
+Barbearia Personalizável R$ 350,00 e Portaria Express R$ 1.500,00 (23/12/2026).
 
 ## Como funciona para o visitante
 
