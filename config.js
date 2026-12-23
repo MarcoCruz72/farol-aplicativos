@@ -23,7 +23,7 @@
 // definitiva (valendo para todos os visitantes) pede um backend —
 // ver README.md.
 window.HUB_CONFIG = {
-  googleClientId: "",
+  googleClientId: "639440060191-ku8akan1bfd6f224km1bgb5c6u8fl88e.apps.googleusercontent.com",
   adminEmail: "marcocru@gmail.com",
 
   // Pix (BR Code estático): preencha aqui OU na tela de Administração
