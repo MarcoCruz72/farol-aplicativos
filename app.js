@@ -673,6 +673,7 @@
     veuDescricao.hidden = true;
     document.body.style.overflow = "";
     retomar("descricao");   /* carrossel continua de onde parou */
+    if (procurarCena) setTimeout(procurarCena, 350);
     if (elementoAnterior && elementoAnterior.focus) elementoAnterior.focus();
   }
 
@@ -1133,6 +1134,7 @@
 
   /* ---------- cena: feixe procurando aplicações espalhadas ---------- */
 
+  var procurarCena = null;
   function iniciarCena() {
     var cena = el("cena");
     var caixa = el("cenaApps");
@@ -1145,13 +1147,13 @@
     function sortearPosicao() {
       for (var tentativa = 0; tentativa < 60; tentativa++) {
         var x = 36 + Math.random() * 56;   /* longe do farol, à direita */
-        var y = 13 + Math.random() * 68;
+        var y = 30 + Math.random() * 50; /* no fundo, sobre o mar */
         var longe = posicoes.every(function (p) {
           return Math.hypot(p.x - x, (p.y - y) * 1.5) > 15;
         });
         if (longe) return { x: x, y: y };
       }
-      return { x: 40 + Math.random() * 50, y: 15 + Math.random() * 65 };
+      return { x: 40 + Math.random() * 50, y: 32 + Math.random() * 46 };
     }
     ativos.forEach(function (app) {
       var pos = sortearPosicao();
@@ -1165,7 +1167,8 @@
       botao.style.setProperty("--cor", app.cor);
       botao.setAttribute("aria-label", "Conhecer " + app.nome);
       botao.innerHTML = '<img src="' + app.thumb + '" alt="" width="' + tamanho +
-        '" height="' + tamanho + '"><span>' + escaparHtml(app.nome) + "</span>";
+        '" height="' + tamanho + '"><span>' + escaparHtml(app.nome) +
+        "<small>" + escaparHtml(app.frase) + "</small></span>";
       botao.addEventListener("click", function () { abrirDescricao(app.id, botao); });
       caixa.appendChild(botao);
       botoes.push(botao);
@@ -1193,6 +1196,7 @@
       feixe.style.width = comprimento + "px";
       feixe.style.transform = "rotate(" + angulo + "deg)";
     }
+    procurarCena = procurar;
     procurar();
     setInterval(procurar, 3000);
     window.addEventListener("resize", procurar);
