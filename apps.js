@@ -20,7 +20,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#f59e0b",
     roteiro:
-      "Este é o Portaria Express. O porteiro registra a encomenda com foto da etiqueta, confere o morador e o aviso chega no WhatsApp. Retirada registrada, histórico completo. Baixe o aplicativo ou abra a demonstração na web e teste."
+      "Encomenda chegou, morador avisado! Com o Portaria Express, a portaria registra a entrega em segundos e o aviso vai direto para o WhatsApp do morador. Sem fila, sem confusão, sem pacote esquecido! Modernize seu condomínio e impulsione a sua gestão!"
   },
   {
     id: "clube-do-livro",
@@ -38,7 +38,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#a78bfa",
     roteiro:
-      "Este é o Clube do Livro. Livros doados aparecem no mapa da cidade, você captura, lê e pode doar de volta, acumulando pontos que viram prêmios em parceiros. Cultura circulando. Abra na web, explore o mapa e entre no jogo."
+      "E se ler virasse um jogo pela cidade inteira? No Clube do Livro, livros doados aparecem no mapa, você captura, lê, doa de volta e acumula pontos que viram prêmios em comércios parceiros! Cultura circulando e o bairro ganhando junto. Entre no jogo!"
   },
   {
     id: "o-sobrevivente",
@@ -56,7 +56,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#4ade80",
     roteiro:
-      "Este é O Sobrevivente, a liga de eliminação no futebol. Escolha um time por rodada, sem repetir. Se vencer, você continua; se errar, perde uma vida, até só um sobreviver. Convide a firma, abra na web e monte sua liga."
+      "Um time por rodada. Errou, perdeu uma vida! No Sobrevivente, cada escolha pode te eliminar, até só um continuar de pé. Monte sua liga, convide a firma pelo WhatsApp e acompanhe a classificação automática. Quem vai sobreviver até o fim? Jogue agora!"
   },
   {
     id: "cia-do-croche",
@@ -74,7 +74,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#fb7185",
     roteiro:
-      "Este é o Cia do Croche, feito para aprender. Cada ponto tem aula passo a passo, gráfico grande e o gabarito sempre na tela. Fotografe seu trabalho, compare e receba o que corrigir. É gratuito: abra na web e comece."
+      "Aprender crochê ficou leve, bonito e sem medo de errar! No Cia do Croche, cada ponto tem aula passo a passo, gráfico grande e gabarito sempre na tela. Fotografe seu trabalho, compare e descubra o que corrigir. É gratuito, sempre. Comece hoje!"
   },
   {
     id: "revista-mtech",
@@ -92,7 +92,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#38bdf8",
     roteiro:
-      "Esta é a Revista Mtech, do MarcoTech. Tecnologia, games, animes, saúde e histórias, com comentário direto na frente e profundidade para quem quer ir além. Sem enrolação e com fontes para conferir. Abra na web, leia a matéria e acompanhe."
+      "Tecnologia sem enrolação, do jeito que você gosta! A Revista Mtech traz inteligência artificial, games, animes, saúde e histórias incríveis, com comentário direto e profundidade para quem quer ir além. Informação clara, com fontes para conferir. Abra e leia agora!"
   },
   {
     id: "nosso-amigo-secreto",
@@ -110,7 +110,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#f472b6",
     roteiro:
-      "Este é o Nosso Amigo Secreto, sem papelzinho. Crie o grupo, convide pelo WhatsApp, cada um escolhe três presentes e o sorteio respeita as regras da casa. Revelação secreta: nem o organizador vê. Abra e monte o seu."
+      "Amigo secreto sem papelzinho e sem ninguém espiando! Crie o grupo, convide pelo WhatsApp, cada um escolhe três presentes e o sorteio respeita as regras da casa. A revelação é secreta: nem o organizador vê! Monte o seu e comece a festa!"
   },
   {
     id: "gestao-personalizavel",
@@ -128,7 +128,7 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#2dd4bf",
     roteiro:
-      "Este é o Gestão Personalizável: sua empresa configurada em minutos, com agenda, clientes, equipe e financeiro. Você cadastra serviços, funcionários e dados fiscais, sem mensalidade de plataforma. Abra na web, conheça e receba o painel de personalização da sua empresa."
+      "Sua empresa organizada sem pagar mensalidade de plataforma! Com o Gestão Personalizável, você configura agenda, clientes, equipe e financeiro em minutos, com a cara do seu negócio. Menos planilha, menos retrabalho, mais tempo para vender! Conheça e impulsione sua empresa!"
   },
   {
     id: "barbearia-personalizavel",
@@ -146,6 +146,6 @@ window.HUB_APPS_PADRAO = [
     ativo: true,
     cor: "#d9a84e",
     roteiro:
-      "Esta é a Barbearia Personalizável. O cliente agenda pelo link do WhatsApp, escolhendo serviço, profissional e horário, e a agenda se organiza pelo tempo de cada atendimento. Confirmação e lembrete automáticos. Baixe o aplicativo e conheça a demonstração."
+      "Imagina sua barbearia vendendo horário enquanto você corta! O cliente agenda pelo link do WhatsApp, escolhe o serviço e o profissional, e a agenda se encaixa sozinha. Menos buraco, menos ligação, mais cliente na cadeira! Conheça a Barbearia Personalizável e impulsione o seu negócio!"
   }
 ];

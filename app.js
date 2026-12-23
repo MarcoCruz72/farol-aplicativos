@@ -370,7 +370,7 @@
     app: null, palavras: [], deslocamentos: [], spans: [],
     duracaoMs: 0, acumuladoMs: 0, segmentoInicio: 0,
     tocando: false, pausada: false, terminou: false,
-    timerLegenda: null, fala: null
+    timerLegenda: null, fala: null, audio: null, usandoAudio: false
   };
 
   function escolherVoz() {
@@ -427,10 +427,16 @@
   }
 
   function tiqueLegenda() {
+    /* Com áudio gravado, o relógio da legenda é o próprio áudio. */
+    if (narracao.usandoAudio && narracao.audio && narracao.audio.duration) {
+      narracao.duracaoMs = narracao.audio.duration * 1000;
+      narracao.acumuladoMs = narracao.audio.currentTime * 1000;
+      narracao.segmentoInicio = Date.now();
+    }
     var t = tempoNarracaoMs();
     var total = narracao.palavras.length;
     var indice = Math.min(total - 1, Math.floor((t / narracao.duracaoMs) * total));
-    if (t >= narracao.duracaoMs && !("speechSynthesis" in window)) {
+    if (t >= narracao.duracaoMs && !narracao.usandoAudio && !("speechSynthesis" in window)) {
       finalizarNarracao();
       return;
     }
@@ -457,6 +463,45 @@
     pintarLegenda(0);
     el("narracaoAviso").hidden = true;
 
+    /* Narração gravada (voz natural) em audio/<id>.mp3; a voz do
+       navegador fica só como reserva se o áudio não carregar. */
+    narracao.usandoAudio = false;
+    try {
+      var audio = new Audio("audio/" + app.id + ".mp3");
+      audio.preload = "auto";
+      narracao.audio = audio;
+      audio.onended = function () {
+        if (narracao.audio === audio) finalizarNarracao();
+      };
+      audio.onerror = function () {
+        if (narracao.audio === audio && narracao.tocando && !narracao.pausada) {
+          narracao.usandoAudio = false;
+          falarComVozDoNavegador(app);
+        }
+      };
+      var promessa = audio.play();
+      if (promessa && promessa.then) {
+        promessa.then(function () {
+          if (narracao.audio === audio) narracao.usandoAudio = true;
+        }).catch(function () {
+          if (narracao.audio === audio && narracao.tocando && !narracao.pausada) {
+            narracao.usandoAudio = false;
+            falarComVozDoNavegador(app);
+          }
+        });
+      } else {
+        narracao.usandoAudio = true;
+      }
+    } catch (erro) {
+      falarComVozDoNavegador(app);
+    }
+
+    narracao.timerLegenda = setInterval(tiqueLegenda, 60);
+    atualizarBotaoNarracao();
+    if (typeof ocioso !== "undefined" && ocioso) ocioso.parar();
+  }
+
+  function falarComVozDoNavegador(app) {
     if ("speechSynthesis" in window) {
       var fala = new SpeechSynthesisUtterance(app.roteiro);
       fala.lang = "pt-BR";
@@ -486,9 +531,6 @@
     } else {
       mostrarAvisoNarracao("Este navegador não tem voz de narração; acompanhe pela legenda.");
     }
-
-    narracao.timerLegenda = setInterval(tiqueLegenda, 60);
-    atualizarBotaoNarracao();
   }
 
   function mostrarAvisoNarracao(texto) {
@@ -501,14 +543,18 @@
     if (!narracao.tocando || narracao.pausada) return;
     narracao.acumuladoMs = tempoNarracaoMs();
     narracao.pausada = true;
+    if (narracao.audio) narracao.audio.pause();
     if ("speechSynthesis" in window) window.speechSynthesis.pause();
+    if (typeof ocioso !== "undefined" && ocioso && appAberto) ocioso.iniciar();
     atualizarBotaoNarracao();
   }
   function continuarNarracao() {
     if (!narracao.tocando || !narracao.pausada) return;
     narracao.segmentoInicio = Date.now();
     narracao.pausada = false;
-    if ("speechSynthesis" in window) window.speechSynthesis.resume();
+    if (narracao.usandoAudio && narracao.audio) narracao.audio.play();
+    else if ("speechSynthesis" in window) window.speechSynthesis.resume();
+    if (typeof ocioso !== "undefined" && ocioso) ocioso.parar();
     atualizarBotaoNarracao();
   }
   function finalizarNarracao() {
@@ -519,9 +565,17 @@
     narracao.spans.forEach(function (span) {
       span.classList.add("lida"); span.classList.remove("atual");
     });
+    /* Narração terminou: volta a contar os 7s sem interação. */
+    if (typeof ocioso !== "undefined" && ocioso && appAberto) ocioso.iniciar();
     atualizarBotaoNarracao();
   }
   function pararNarracao() {
+    if (narracao.audio) {
+      narracao.audio.pause();
+      narracao.audio.removeAttribute("src");
+      narracao.audio = null;
+    }
+    narracao.usandoAudio = false;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     narracao.fala = null;
     narracao.tocando = false;
@@ -601,7 +655,8 @@
     /* O clique/toque no banner é o gesto que libera a voz no navegador. */
     iniciarNarracao(app);
 
-    ocioso.iniciar();
+    /* Enquanto a narração toca, a descrição não fecha por ociosidade. */
+    if (!narracao.tocando) ocioso.iniciar();
     atualizarBarraTempo();
     if (timerBarraTempo) clearInterval(timerBarraTempo);
     timerBarraTempo = setInterval(atualizarBarraTempo, 50);
