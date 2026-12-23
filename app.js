@@ -1147,13 +1147,13 @@
     function sortearPosicao() {
       for (var tentativa = 0; tentativa < 60; tentativa++) {
         var x = 36 + Math.random() * 56;   /* longe do farol, à direita */
-        var y = 30 + Math.random() * 50; /* no fundo, sobre o mar */
+        var y = 46 + Math.random() * 36; /* no fundo, sobre o mar */
         var longe = posicoes.every(function (p) {
           return Math.hypot(p.x - x, (p.y - y) * 1.5) > 15;
         });
         if (longe) return { x: x, y: y };
       }
-      return { x: 40 + Math.random() * 50, y: 32 + Math.random() * 46 };
+      return { x: 40 + Math.random() * 50, y: 48 + Math.random() * 32 };
     }
     ativos.forEach(function (app) {
       var pos = sortearPosicao();
@@ -1184,7 +1184,7 @@
       botoes.forEach(function (b, i) { b.classList.toggle("encontrado", i === indice); });
       var cenaRect = cena.getBoundingClientRect();
       var lampRect = lampada.getBoundingClientRect();
-      var alvoRect = alvo.getBoundingClientRect();
+      var alvoRect = alvo.querySelector('img').getBoundingClientRect();
       var x1 = lampRect.left + lampRect.width / 2 - cenaRect.left;
       var y1 = lampRect.top + lampRect.height / 2 - cenaRect.top;
       var x2 = alvoRect.left + alvoRect.width / 2 - cenaRect.left;
