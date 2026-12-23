@@ -1182,6 +1182,13 @@
       ultimo = indice;
       var alvo = botoes[indice];
       botoes.forEach(function (b, i) { b.classList.toggle("encontrado", i === indice); });
+      mirar(alvo);
+      /* Re-mira depois que a solução termina de se aproximar (crescer). */
+      setTimeout(function () {
+        if (alvo.classList.contains("encontrado") && !appAberto) mirar(alvo);
+      }, 700);
+    }
+    function mirar(alvo) {
       var cenaRect = cena.getBoundingClientRect();
       var lampRect = lampada.getBoundingClientRect();
       var alvoRect = alvo.querySelector('img').getBoundingClientRect();
