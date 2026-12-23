@@ -1175,7 +1175,7 @@
     });
     var ultimo = -1;
     function procurar() {
-      if (document.hidden || appAberto) return;
+      if (document.hidden || appAberto || !el("veuDescricao").hidden) return;
       var indice;
       do { indice = Math.floor(Math.random() * botoes.length); }
       while (botoes.length > 1 && indice === ultimo);
@@ -1200,7 +1200,7 @@
       var angulo = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
       feixe.style.left = x1 + "px";
       feixe.style.top = (y1 - 55) + "px";
-      feixe.style.width = comprimento + "px";
+      feixe.style.width = (comprimento + 70) + "px";
       feixe.style.transform = "rotate(" + angulo + "deg)";
     }
     procurarCena = procurar;
