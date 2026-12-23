@@ -57,7 +57,7 @@
 
   function formatarPreco(valor) {
     var numero = Number(valor) || 0;
-    return "R$ " + numero.toFixed(2).replace(".", ",");
+    return "R$ " + numero.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function ehPago(app) { return (Number(app.preco) || 0) > 0; }
   function textoDoSelo(app) {

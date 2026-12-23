@@ -35,7 +35,7 @@ window.HUB_CONFIG = {
   // - pixCidade: cidade do recebedor (máx. 15 letras, sem acento).
   // Enquanto pixChave estiver vazia, aplicativo com preço mostra
   // "pagamento em configuração" em vez de QR Code.
-  pixChave: "",
-  pixNome: "",
-  pixCidade: ""
+  pixChave: "b00cb537-576a-41b2-b7fb-a8045ea5f6f7",
+  pixNome: "Marco Cruz",
+  pixCidade: "São Paulo"
 };

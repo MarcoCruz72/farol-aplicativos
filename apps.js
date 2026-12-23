@@ -16,7 +16,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/portaria-express.apk",
     selo: "Pago",
     preco: 1500,
-    contrassenha: "",
+    contrassenha: "CHEGOU AVISOU",
     ativo: true,
     cor: "#f59e0b",
     roteiro:
@@ -124,7 +124,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/gestao-personalizavel.apk",
     selo: "Pago",
     preco: 1200,
-    contrassenha: "",
+    contrassenha: "SIMPLIFICADA",
     ativo: true,
     cor: "#2dd4bf",
     roteiro:
@@ -142,7 +142,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/barbearia-personalizavel.apk",
     selo: "Pago",
     preco: 350,
-    contrassenha: "",
+    contrassenha: "NAVALHA DE OURO",
     ativo: true,
     cor: "#d9a84e",
     roteiro:
