@@ -133,12 +133,17 @@
       <div id="adminLogin">
         <p class="admin-texto">Entre com a conta Google autorizada para gerenciar os banners: frase de efeito, descrição, selo, preço simbólico e quais aplicações aparecem no carrossel.</p>
         <div id="botaoGoogle"></div>
+        <div class="admin-magico">
+          <p class="admin-texto">Ou entre pelo <strong>link mágico</strong>: enviamos um link de entrada para o seu e-mail, sem senha. É esse login que salva as edições para todo visitante.</p>
+          <button class="botao botao-web" id="botaoMagico" type="button">Receber link mágico no meu e-mail</button>
+          <p class="admin-salvo" id="magicoAviso" role="status"></p>
+        </div>
         <p class="admin-aviso" id="adminAvisoLogin" hidden></p>
       </div>
 
       <div id="adminPainel" hidden>
         <p class="admin-texto" id="adminQuem"></p>
-        <p class="admin-aviso">As edições ficam salvas <strong>neste navegador</strong> (localStorage) e valem só neste aparelho. Para valer para todo mundo, é preciso um servidor (backend) ou editar o arquivo <code>apps.js</code> e publicar de novo — detalhes no README.</p>
+        <p class="admin-aviso">Entrando pelo <strong>link mágico</strong>, salvar publica as edições para <strong>todo visitante</strong>. Pelo login Google, as edições ficam só neste navegador.</p>
         <div id="adminLista"></div>
         <div class="admin-rodape">
           <button class="botao botao-web" id="adminRestaurar" type="button">Restaurar padrão</button>

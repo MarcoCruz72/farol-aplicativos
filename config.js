@@ -25,6 +25,9 @@
 window.HUB_CONFIG = {
   googleClientId: "639440060191-ku8akan1bfd6f224km1bgb5c6u8fl88e.apps.googleusercontent.com",
   adminEmail: "marcocru@gmail.com",
+  // Firebase (gratuito): link mágico + estado salvo para todos.
+  firebaseApiKey: "AIzaSyCB_i-pFhwZsXAo1fGudrpuDnnc0CkEyrg",
+  firebaseProjectId: "farol-aplicativos",
 
   // Pix (BR Code estático): preencha aqui OU na tela de Administração
   // (Administração > Pagamento Pix). NÃO invente chave: use a chave

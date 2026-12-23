@@ -918,6 +918,76 @@
       '<path d="' + caminho + '" fill="#0a1512"/></svg>';
   }
 
+
+  /* ---------- Firebase: link mágico + estado para todos ---------- */
+  var CHAVE_SESSAO = "farol-sessao-magica";
+  function sessaoMagica() {
+    try {
+      var s = JSON.parse(window.localStorage.getItem(CHAVE_SESSAO) || "null");
+      if (s && s.idToken && s.expira > Date.now()) return s;
+    } catch (e) { /* sem sessão */ }
+    return null;
+  }
+  function urlEstado() {
+    return "https://firestore.googleapis.com/v1/projects/" + config.firebaseProjectId +
+      "/databases/(default)/documents/farol/estado";
+  }
+  function carregarEstadoRemoto() {
+    if (!config.firebaseProjectId || !window.fetch) return;
+    fetch(urlEstado()).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) {
+        var bruto = doc && doc.fields && doc.fields.dados && doc.fields.dados.stringValue;
+        if (!bruto) return;
+        var estado = JSON.parse(bruto);
+        if (estado.overrides) window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado.overrides));
+        if (estado.pix) window.localStorage.setItem(CHAVE_CONFIG, JSON.stringify(estado.pix));
+        apps = carregarApps(); montarCarrossel(null); montarGrade();
+      }).catch(function () { /* offline: vale o padrão/local */ });
+  }
+  function salvarEstadoRemoto(overrides, pix) {
+    var sessao = sessaoMagica();
+    if (!sessao) return Promise.resolve(false);
+    return fetch(urlEstado(), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sessao.idToken },
+      body: JSON.stringify({ fields: { dados: { stringValue: JSON.stringify({ overrides: overrides, pix: pix }) } } })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function enviarLinkMagico() {
+    var aviso = el("magicoAviso");
+    aviso.textContent = "Enviando o link para " + config.adminEmail + "…";
+    fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + config.firebaseApiKey, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestType: "EMAIL_SIGNIN", email: config.adminEmail,
+        continueUrl: window.location.origin + "/?admin=1", canHandleCodeInApp: true })
+    }).then(function (r) { return r.json(); }).then(function (dados) {
+      aviso.textContent = dados && dados.email
+        ? "Link enviado! Abra seu e-mail e toque no link para entrar direto na Administração."
+        : "Não consegui enviar agora. Tente de novo em instantes.";
+    }).catch(function () { aviso.textContent = "Não consegui enviar agora. Confira a conexão e tente de novo."; });
+  }
+  function concluirLinkMagico() {
+    var params = new URLSearchParams(window.location.search);
+    var codigo = params.get("oobCode");
+    if (!codigo || params.get("mode") !== "signIn") return;
+    fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithEmailLink?key=" + config.firebaseApiKey, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: config.adminEmail, oobCode: codigo })
+    }).then(function (r) { return r.json(); }).then(function (dados) {
+      window.history.replaceState({}, "", window.location.pathname);
+      if (dados && dados.idToken && (dados.email || "").toLowerCase() === config.adminEmail.toLowerCase()) {
+        window.localStorage.setItem(CHAVE_SESSAO, JSON.stringify({
+          idToken: dados.idToken, email: dados.email,
+          expira: Date.now() + (parseInt(dados.expiresIn, 10) || 3600) * 1000
+        }));
+        adminLiberado = true;
+        abrirAdmin();
+        el("adminLogin").hidden = true;
+        mostrarPainel("Você entrou pelo link mágico (" + dados.email + "). Salvar publica para todo visitante.");
+      }
+    }).catch(function () { /* link vencido: entra pelo Google ou pede outro */ });
+  }
+
   /* ---------- administração ---------- */
 
   var veuAdmin = el("veuAdmin");
@@ -956,6 +1026,7 @@
     el("abrirAdmin").focus();
   }
   el("abrirAdmin").addEventListener("click", abrirAdmin);
+  el("botaoMagico").addEventListener("click", enviarLinkMagico);
   /* Porta oculta do farol: dois cliques (ou dois toques) abrem a administração. */
   var ultimoToquePorta = 0;
   el("portaFarol").addEventListener("dblclick", abrirAdmin);
@@ -1108,8 +1179,16 @@
     montarCarrossel(appAtual ? appAtual.id : null);
     montarGrade();
     renderizarPainel();
-    el("adminSalvo").textContent =
-      "Alterações salvas neste navegador. Confira o carrossel: preço novo já gera o QR com o valor.";
+    el("adminSalvo").textContent = "Salvando…";
+    salvarEstadoRemoto(overrides, {
+      pixChave: el("adminPixChave").value.trim(),
+      pixNome: el("adminPixNome").value.trim(),
+      pixCidade: el("adminPixCidade").value.trim()
+    }).then(function (publicou) {
+      el("adminSalvo").textContent = publicou
+        ? "Alterações publicadas para todo visitante. Confira o carrossel: preço novo já gera o QR com o valor."
+        : "Alterações salvas só neste navegador. Para publicar para todos, entre pelo link mágico e salve de novo.";
+    });
   });
 
   el("adminRestaurar").addEventListener("click", function () {
@@ -1295,6 +1374,8 @@
 
   montarCarrossel(null);
   montarGrade();
+  carregarEstadoRemoto();
+  concluirLinkMagico();
   iniciarCena();
   iniciarSom();
 })();
