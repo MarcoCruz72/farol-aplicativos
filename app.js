@@ -611,6 +611,8 @@
   }
   function registrarInteracao() {
     if (!appAberto) return;
+    /* Durante a narração, interação não arma o fechamento automático. */
+    if (narracao.tocando && !narracao.pausada) return;
     ocioso.reiniciar();
     atualizarBarraTempo();
   }
