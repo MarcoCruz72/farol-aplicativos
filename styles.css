@@ -520,3 +520,10 @@ body:has(#veuDescricao:not([hidden])) .espuma { animation-play-state: paused; }
   45% { opacity: .42; transform: translateX(12px) scaleX(1.06); }
   70% { opacity: .22; transform: translateX(2px) scaleX(1); }
 }
+
+/* Porta oculta do farol: invisível, dois cliques abrem a administração. */
+.porta-farol { position: absolute; left: 12.6%; bottom: 4.5%; width: 4.6%; height: 10%;
+  z-index: 3; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.porta-farol:focus-visible { outline: 2px dashed rgba(253,224,171,.8); outline-offset: 2px; }
+.pix-qr-desenho { line-height: 0; }
+.pix-qr-desenho svg { border-radius: 14px; max-width: min(264px, 80vw); height: auto; background: #fff; }

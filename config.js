@@ -24,7 +24,7 @@
 // ver README.md.
 window.HUB_CONFIG = {
   googleClientId: "",
-  adminEmail: "",
+  adminEmail: "marcocru@gmail.com",
 
   // Pix (BR Code estático): preencha aqui OU na tela de Administração
   // (Administração > Pagamento Pix). NÃO invente chave: use a chave

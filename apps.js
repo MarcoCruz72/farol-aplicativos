@@ -34,7 +34,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/clube-do-livro.apk",
     selo: "Grátis",
     preco: 0,
-    contrassenha: "",
+    contrassenha: "FAROL-CLUBE",
     ativo: true,
     cor: "#a78bfa",
     roteiro:
@@ -52,7 +52,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/o-sobrevivente.apk",
     selo: "Grátis",
     preco: 0,
-    contrassenha: "",
+    contrassenha: "FAROL-SOBREVIVENTE",
     ativo: true,
     cor: "#4ade80",
     roteiro:
@@ -88,7 +88,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/revista-mtech.apk",
     selo: "Grátis",
     preco: 0,
-    contrassenha: "",
+    contrassenha: "FAROL-REVISTA",
     ativo: true,
     cor: "#38bdf8",
     roteiro:
@@ -106,7 +106,7 @@ window.HUB_APPS_PADRAO = [
     apk: "apks/nosso-amigo-secreto.apk",
     selo: "Grátis",
     preco: 0,
-    contrassenha: "",
+    contrassenha: "FAROL-AMIGO",
     ativo: true,
     cor: "#f472b6",
     roteiro:

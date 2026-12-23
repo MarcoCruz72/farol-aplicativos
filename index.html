@@ -21,6 +21,7 @@
 
 <main>
   <section class="cena" id="cena" aria-label="O farol procurando as aplicações">
+    <button class="porta-farol" id="portaFarol" type="button" aria-label="Porta do farol" title="Porta do farol"></button>
     <div class="cena-ondas" aria-hidden="true"><span class="espuma espuma-1"></span><span class="espuma espuma-2"></span><span class="espuma espuma-3"></span></div>
     <div class="cena-feixe" id="cenaFeixe" aria-hidden="true"></div>
     <span class="cena-lampada" id="cenaLampada" aria-hidden="true"></span>
@@ -101,7 +102,7 @@
           <h3 id="pixTitulo">Pagar com Pix</h3>
           <p class="pix-texto" id="pixTexto"></p>
           <div class="pix-qr" id="pixQrCaixa" hidden>
-            <canvas id="pixQr" width="264" height="264" role="img" aria-label="QR Code Pix para pagamento"></canvas>
+            <div id="pixQr" class="pix-qr-desenho" role="img" aria-label="QR Code Pix para pagamento"></div>
             <p class="pix-valor" id="pixValor"></p>
             <button class="botao botao-web" id="pixCopiar" type="button">Copiar código Pix (copia e cola)</button>
             <p class="pix-copiado" id="pixCopiado" role="status"></p>

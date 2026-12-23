@@ -835,7 +835,8 @@
       caixaQr.hidden = false;
       el("pixValor").textContent = formatarPreco(app.preco);
       try {
-        window.QRCodeLocal.desenhar(el("pixQr"), payloadPixAtual, 264);
+        desenharQrSvg(el("pixQr"), payloadPixAtual);
+        el("pixQr").hidden = false;
       } catch (e) {
         caixaQr.hidden = true;
         el("pixTexto").textContent =
@@ -903,6 +904,20 @@
     if (evento.key === "Enter") tentarLiberar();
   });
 
+  function desenharQrSvg(destino, texto) {
+    var qr = window.QRCodeLocal.gerarMatriz(texto);
+    var margem = 4, total = qr.tamanho + margem * 2, caminho = "";
+    for (var l = 0; l < qr.tamanho; l++) {
+      for (var c = 0; c < qr.tamanho; c++) {
+        if (qr.modulos[l][c]) caminho += "M" + (c + margem) + " " + (l + margem) + "h1v1h-1z";
+      }
+    }
+    destino.innerHTML = '<svg viewBox="0 0 ' + total + " " + total + '" width="264" height="264" ' +
+      'shape-rendering="crispEdges" aria-hidden="true">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+      '<path d="' + caminho + '" fill="#0a1512"/></svg>';
+  }
+
   /* ---------- administração ---------- */
 
   var veuAdmin = el("veuAdmin");
@@ -941,6 +956,14 @@
     el("abrirAdmin").focus();
   }
   el("abrirAdmin").addEventListener("click", abrirAdmin);
+  /* Porta oculta do farol: dois cliques (ou dois toques) abrem a administração. */
+  var ultimoToquePorta = 0;
+  el("portaFarol").addEventListener("dblclick", abrirAdmin);
+  el("portaFarol").addEventListener("touchend", function (evento) {
+    var agora = Date.now();
+    if (agora - ultimoToquePorta < 450) { evento.preventDefault(); abrirAdmin(); }
+    ultimoToquePorta = agora;
+  });
   el("adminFechar").addEventListener("click", fecharAdmin);
   veuAdmin.addEventListener("click", function (evento) {
     if (evento.target === veuAdmin) fecharAdmin();
