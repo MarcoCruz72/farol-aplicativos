@@ -527,3 +527,4 @@ body:has(#veuDescricao:not([hidden])) .espuma { animation-play-state: paused; }
 .porta-farol:focus-visible { outline: 2px dashed rgba(253,224,171,.8); outline-offset: 2px; }
 .pix-qr-desenho { line-height: 0; }
 .pix-qr-desenho svg { border-radius: 14px; max-width: min(264px, 80vw); height: auto; background: #fff; }
+.porta-farol { left: 12.4%; bottom: 8.5%; width: 5.2%; height: 11%; z-index: 8; }
