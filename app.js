@@ -1131,9 +1131,76 @@
     setTimeout(encerrar, 3200);
   }
 
+  /* ---------- cena: feixe procurando aplicações espalhadas ---------- */
+
+  function iniciarCena() {
+    var cena = el("cena");
+    var caixa = el("cenaApps");
+    var feixe = el("cenaFeixe");
+    var lampada = el("cenaLampada");
+    if (!cena || !caixa || !feixe || !lampada) return;
+    var ativos = apps.filter(function (a) { return a.ativo; });
+    var botoes = [];
+    var posicoes = [];
+    function sortearPosicao() {
+      for (var tentativa = 0; tentativa < 60; tentativa++) {
+        var x = 36 + Math.random() * 56;   /* longe do farol, à direita */
+        var y = 13 + Math.random() * 68;
+        var longe = posicoes.every(function (p) {
+          return Math.hypot(p.x - x, (p.y - y) * 1.5) > 15;
+        });
+        if (longe) return { x: x, y: y };
+      }
+      return { x: 40 + Math.random() * 50, y: 15 + Math.random() * 65 };
+    }
+    ativos.forEach(function (app) {
+      var pos = sortearPosicao();
+      posicoes.push(pos);
+      var tamanho = Math.round(54 + Math.random() * 24);
+      var botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "cena-app";
+      botao.style.left = pos.x + "%";
+      botao.style.top = pos.y + "%";
+      botao.style.setProperty("--cor", app.cor);
+      botao.setAttribute("aria-label", "Conhecer " + app.nome);
+      botao.innerHTML = '<img src="' + app.thumb + '" alt="" width="' + tamanho +
+        '" height="' + tamanho + '"><span>' + escaparHtml(app.nome) + "</span>";
+      botao.addEventListener("click", function () { abrirDescricao(app.id, botao); });
+      caixa.appendChild(botao);
+      botoes.push(botao);
+    });
+    var ultimo = -1;
+    function procurar() {
+      if (document.hidden || appAberto) return;
+      var indice;
+      do { indice = Math.floor(Math.random() * botoes.length); }
+      while (botoes.length > 1 && indice === ultimo);
+      ultimo = indice;
+      var alvo = botoes[indice];
+      botoes.forEach(function (b, i) { b.classList.toggle("encontrado", i === indice); });
+      var cenaRect = cena.getBoundingClientRect();
+      var lampRect = lampada.getBoundingClientRect();
+      var alvoRect = alvo.getBoundingClientRect();
+      var x1 = lampRect.left + lampRect.width / 2 - cenaRect.left;
+      var y1 = lampRect.top + lampRect.height / 2 - cenaRect.top;
+      var x2 = alvoRect.left + alvoRect.width / 2 - cenaRect.left;
+      var y2 = alvoRect.top + alvoRect.height / 2 - cenaRect.top;
+      var comprimento = Math.hypot(x2 - x1, y2 - y1);
+      var angulo = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+      feixe.style.left = x1 + "px";
+      feixe.style.top = (y1 - 55) + "px";
+      feixe.style.width = comprimento + "px";
+      feixe.style.transform = "rotate(" + angulo + "deg)";
+    }
+    procurar();
+    setInterval(procurar, 3000);
+    window.addEventListener("resize", procurar);
+  }
+
   /* ---------- início ---------- */
 
   montarCarrossel(null);
   montarGrade();
-  iniciarAbertura();
+  iniciarCena();
 })();

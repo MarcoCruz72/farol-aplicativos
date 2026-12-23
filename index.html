@@ -12,36 +12,6 @@
 <body>
 <div class="fundo" aria-hidden="true"><span class="circuito"></span></div>
 
-<div class="abertura" id="abertura" role="presentation">
-  <div class="abertura-palco" aria-hidden="true">
-    <div class="abertura-facho" id="aberturaFacho"><span></span></div>
-    <svg class="abertura-farol" viewBox="0 0 120 210" aria-hidden="true">
-      <ellipse cx="60" cy="202" rx="46" ry="7" fill="#0f2c24"/>
-      <path d="M38 196 L48 78 L72 78 L82 196 Z" fill="#e8f3ee"/>
-      <path d="M43 158 L77 158 L80 182 L40 182 Z" fill="#14b8a6"/>
-      <path d="M46 116 L74 116 L76 138 L44 138 Z" fill="#14b8a6"/>
-      <rect x="44" y="66" width="32" height="12" rx="3" fill="#123b30"/>
-      <rect x="48" y="40" width="24" height="26" rx="3" fill="#fbbf24"/>
-      <rect x="48" y="40" width="24" height="26" rx="3" fill="none" stroke="#123b30" stroke-width="3"/>
-      <path d="M60 40 L60 66 M48 53 L72 53" stroke="#123b30" stroke-width="2.4"/>
-      <path d="M42 40 L60 20 L78 40 Z" fill="#0d5c46"/>
-      <circle cx="60" cy="53" r="7" fill="#fff7d6"/>
-      <rect x="55" y="168" width="10" height="18" rx="5" fill="#123b30"/>
-    </svg>
-    <figure class="abertura-app" style="--angulo:-90deg;--cor:#f59e0b"><img src="assets/portaria-express.jpg" alt=""><figcaption>Portaria Express</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:-45deg;--cor:#a78bfa"><img src="assets/clube-do-livro.jpg" alt=""><figcaption>Clube do Livro</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:0deg;--cor:#4ade80"><img src="assets/o-sobrevivente.jpg" alt=""><figcaption>O Sobrevivente</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:45deg;--cor:#fb7185"><img src="assets/cia-do-croche.jpg" alt=""><figcaption>Cia do Croche</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:90deg;--cor:#38bdf8"><img src="assets/revista-mtech.jpg" alt=""><figcaption>Revista Mtech</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:135deg;--cor:#f472b6"><img src="assets/nosso-amigo-secreto.jpg" alt=""><figcaption>Nosso Amigo Secreto</figcaption></figure>
-    <figure class="abertura-app" style="--angulo:180deg;--cor:#2dd4bf"><img src="assets/gestao-personalizavel.jpg" alt=""><figcaption>Gestão Personalizável</figcaption></figure>
-      <figure class="abertura-app" style="--angulo:225deg;--cor:#d9a84e"><img src="assets/barbearia-personalizavel.jpg" alt=""><figcaption>Barbearia Personalizável</figcaption></figure>
-  </div>
-  <p class="abertura-nome">Farol</p>
-  <p class="abertura-sub">Fábrica de Aplicativos</p>
-  <button class="abertura-pular" id="aberturaPular" type="button">Pular abertura</button>
-</div>
-
 <header class="topo">
   <p class="topo-marca"><span class="topo-pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Farol</p>
   <h1>Farol</h1>
@@ -50,6 +20,12 @@
 </header>
 
 <main>
+  <section class="cena" id="cena" aria-label="O farol procurando as aplicações">
+    <div class="cena-feixe" id="cenaFeixe" aria-hidden="true"></div>
+    <span class="cena-lampada" id="cenaLampada" aria-hidden="true"></span>
+    <div class="cena-apps" id="cenaApps"></div>
+    <p class="cena-dica">O feixe procura as aplicações — quando encontrar uma, toque nela para ouvir a apresentação</p>
+  </section>
   <section class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-label="Aplicações da casa">
     <div class="carrossel-janela" id="carrosselJanela">
       <div class="carrossel-trilho" id="carrosselTrilho"></div>
