@@ -528,3 +528,5 @@ body:has(#veuDescricao:not([hidden])) .espuma { animation-play-state: paused; }
 .pix-qr-desenho { line-height: 0; }
 .pix-qr-desenho svg { border-radius: 14px; max-width: min(264px, 80vw); height: auto; background: #fff; }
 .porta-farol { left: 12.4%; bottom: 8.5%; width: 5.2%; height: 11%; z-index: 8; }
+/* Porta generosa: toda a base da torre aceita os dois cliques. */
+.porta-farol { left: 7%; bottom: 0; width: 14%; height: 24%; }
