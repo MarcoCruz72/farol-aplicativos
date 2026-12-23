@@ -332,3 +332,14 @@ input:disabled { opacity: .55; }
 @media (prefers-reduced-motion: reduce) {
   .descricao-foto img, .descricao-foto::after { animation: none; }
 }
+
+/* Descrição: legenda da narração visível sem rolar (foto ao lado no desktop). */
+@media (min-width: 820px) {
+  .descricao { max-width: 980px; }
+  .descricao-rolagem { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; }
+  .descricao-foto { position: sticky; top: 0; aspect-ratio: auto; height: 100%; min-height: 420px; }
+  .descricao-corpo { padding: 24px 24px 28px; }
+}
+@media (max-width: 819px) {
+  .descricao-foto { aspect-ratio: 21 / 9; }
+}
