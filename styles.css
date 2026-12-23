@@ -464,3 +464,4 @@ input:disabled { opacity: .55; }
   background: rgba(6,18,14,.55); color: #e7f3ee; font-weight: 700; font-size: .9rem;
   backdrop-filter: blur(4px); cursor: pointer; }
 .cena-som:hover, .cena-som[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
+#veuDescricao .descricao { width: 600px !important; max-width: 94vw !important; }
