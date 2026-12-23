@@ -495,3 +495,28 @@ body:has(#veuDescricao:not([hidden])) .espuma { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .cena-ondas, .espuma { animation: none; }
 }
+
+/* Ondas mais naturais: brilho largo e suave só no mar, sem risquinhos. */
+.cena-ondas { left: 14%; height: 27%;
+  background:
+    radial-gradient(ellipse 420px 54px at 22% 88%, rgba(190,242,255,.16), transparent 70%),
+    radial-gradient(ellipse 560px 66px at 68% 96%, rgba(153,246,228,.12), transparent 72%),
+    radial-gradient(ellipse 300px 40px at 88% 78%, rgba(190,242,255,.10), transparent 70%);
+  background-size: 900px 100%, 1200px 100%, 760px 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 46%);
+  mask-image: linear-gradient(to bottom, transparent, #000 46%);
+  filter: blur(3px);
+  animation: ondas-fluindo 11s linear infinite; }
+@keyframes ondas-fluindo {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 900px 0, -1200px 0, 760px 0; }
+}
+.espuma { filter: blur(10px); opacity: .5; }
+.espuma-1 { left: -6%; width: 20%; height: 44px; }
+.espuma-2 { left: 4%; width: 16%; height: 34px; }
+.espuma-3 { left: -8%; width: 14%; height: 30px; }
+@keyframes espuma-pedra {
+  0%, 100% { opacity: .10; transform: translateX(-10px) scaleX(.94); }
+  45% { opacity: .42; transform: translateX(12px) scaleX(1.06); }
+  70% { opacity: .22; transform: translateX(2px) scaleX(1); }
+}
